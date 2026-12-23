@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+data/
+out/
+*.jsonl
+*.jsonl.zst
+*.parquet
+.DS_Store
