@@ -25,6 +25,10 @@ def delta(ts_ms, side, price, size):
     return msg("orderbook_delta", ts_ms, side=side, price_dollars=price, delta_fp=size)
 
 
+def query(sql):
+    return duckdb.connect().execute(sql).fetchall()
+
+
 def write(tmp_path, records):
     path = tmp_path / "day.jsonl"
     path.write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in records))
@@ -59,7 +63,7 @@ def test_book_is_unknown_after_a_disconnect(tmp_path):
         snapshot(4_000),
     ])
     stats = build(src, tmp_path / "out")
-    rows = duckdb.sql(f"SELECT valid, bid, source FROM '{tmp_path}/out/bbo.parquet'").fetchall()
+    rows = query(f"SELECT valid, bid, source FROM '{tmp_path}/out/bbo.parquet'")
     assert rows == [(True, 0.40, "snapshot"), (False, None, "invalidated"), (True, 0.40, "snapshot")]
     assert stats["deltas_without_book"] == 1
 
@@ -92,8 +96,8 @@ def test_markouts_use_the_mid_from_before_the_trade(tmp_path, monkeypatch):
     out = tmp_path / "out"
     build(src, out)
     run(out)
-    mid0, effective, adverse, realized = duckdb.sql(
-        f"SELECT mid0, effective, adverse_5s, realized_5s FROM '{out}/markouts.parquet'").fetchone()
+    [(mid0, effective, adverse, realized)] = query(
+        f"SELECT mid0, effective, adverse_5s, realized_5s FROM '{out}/markouts.parquet'")
     assert mid0 == pytest.approx(0.41)
     assert effective == pytest.approx(1.0)    # maker seemed to earn 1 cent
     assert adverse == pytest.approx(2.0)      # then the price moved 2 cents against them
