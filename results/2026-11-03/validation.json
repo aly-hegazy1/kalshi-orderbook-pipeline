@@ -1,0 +1,9 @@
+{
+  "ticker_msgs": 66179,
+  "scorable": 65703,
+  "book_unknown": 476,
+  "exact_match": 65612,
+  "exact_match_rate": 0.99861,
+  "match_within_100ms": 65702,
+  "match_within_100ms_rate": 0.99998
+}

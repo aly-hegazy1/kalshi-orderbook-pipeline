@@ -1,0 +1,12 @@
+{
+  "lines": 2486826,
+  "snapshots": 3776,
+  "deltas": 1948995,
+  "deltas_without_book": 3238,
+  "trades": 59899,
+  "invalidations": 3450,
+  "crossed_quotes": 0,
+  "bbo_rows": 454225,
+  "trade_rows": 59899,
+  "markets": 3032
+}
